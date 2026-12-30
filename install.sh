@@ -5,7 +5,7 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=
 die() { printf '错误：%s\n' "$*" >&2; exit 1; }
 usage() {
   cat <<'HELP'
-Xanadu-Node v1.3.4 · Linux AMD64 / ARM64
+Xanadu-Node v1.3.5 · Linux AMD64 / ARM64
   bash install.sh [版本] [本地目录或 HTTPS 下载目录] [参数=值 ...]
   bash install.sh server_type=vless node_id=7 webapi_url=https://panel.example.org
   bash install.sh server_type=anytls node_id=8 webapi_url=https://panel.example.org \
@@ -18,7 +18,7 @@ HELP
 }
 
 # Parse only explicit fields. Never evaluate caller-provided shell syntax.
-version=v1.3.4
+version=v1.3.5
 source_dir='' checksum='' configure=no
 name='' kind='' id='' panel='' keyfile='' listen=0.0.0.0 domain='' email=''
 for arg in "$@"; do
@@ -46,11 +46,11 @@ done
 [[ $EUID == 0 ]] || die '需要 root 权限'
 [[ $(uname -s) == Linux && -d /run/systemd/system ]] && command -v systemctl >/dev/null || die '需要 Linux systemd'
 case $(uname -m) in
-  x86_64|amd64) arch=amd64; digest=1eca7a30aedb6c4efc7cafa1be343bad5e287dda955b7c4609f8992bd3b6ce92 ;;
-  aarch64|arm64) arch=arm64; digest=710b5700308f5b06c64b2268da2718923ba958e6c8c5f633ab183e2010063b16 ;;
+  x86_64|amd64) arch=amd64; digest=5774e01fc1989278938e3287887d2cbfe4e9cf09d10c84ac69d1b8bb88e4207a ;;
+  aarch64|arm64) arch=arm64; digest=e07973e26bf227ce527b4056dd55af24fa110b2f0f738875e8de7dcb96cb04ce ;;
   *) die '仅支持 Linux AMD64 和 ARM64' ;;
 esac
-if [[ $version != v1.3.4 ]]; then
+if [[ $version != v1.3.5 ]]; then
   [[ no == no && $checksum =~ ^[[:xdigit:]]{64}$ ]] || die '请使用在线脚本并提供目标版本的可信 SHA256'
   digest=${checksum,,}
 elif [[ -n $checksum && ${checksum,,} != "$digest" ]]; then
@@ -132,10 +132,10 @@ install_package() {
   printf '正在获取 %s.tar.gz\n' "$pkg"
   if [[ no == yes ]]; then
     offset=$(LC_ALL=C awk '{n+=length($0)+1} /^# PAYLOAD$/{print n;exit}' "$0")
-    length=17212377
+    length=17213832
     if [[ $arch == arm64 ]]; then
       offset=$((offset+length))
-      length=15363672
+      length=15363515
     fi
     dd if="$0" bs=1M iflag=skip_bytes,count_bytes skip="$offset" count="$length" status=none of="$tmp/release.tar.gz"
   elif [[ $source_dir == https://* ]]; then
