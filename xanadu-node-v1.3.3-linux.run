@@ -60,7 +60,7 @@ pkg=xanadu-node-$version-linux-$arch
 if [[ -z $source_dir ]]; then
   dir=$(dirname -- "$0")
   if [[ -f $dir/$pkg.tar.gz ]]; then source_dir=$dir
-  else source_dir=https://raw.githubusercontent.com/BobCoderS9/node-release/main; fi
+  else source_dir=https://github.com/BobCoderS9/node-release/releases/download/$version; fi
 fi
 os=Linux
 if [[ -r /etc/os-release ]]; then
